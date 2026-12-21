@@ -54,6 +54,7 @@ export const getAppointmentsByStatusOfDoctor = async (status: AppointmentStatus 
   }
 
   const appointments = await db.appointment.findMany({
+    
     where: {
       doctorId: self.doctor.id,
       status: status.toLowerCase(),

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { cloneDeep } from "lodash";
-// import { useSocket } from "@/context/socket";
 import Peer from "peerjs";
 import { useRouter } from "next/navigation";
 import { updateAppointmentStatus } from "@/actions/stream";
@@ -52,7 +51,6 @@ const usePlayer = (myId: string, roomId: string, peer: Peer | null) => {
     } catch (error) {
       console.error("Error while leaving room:", error);
     } finally {
-      // 4. Always redirect home, even if the DB call has a hiccup
       router.replace("/");
     }
   };
