@@ -124,11 +124,7 @@ const RoomPage = ({ params }: { params: { roomid: string } }) => {
       };
 
       call.on("stream", handleStream);
-      // call.on("close", () => {
-      //   handleUserLeave(destPeerId); // (Use callerId in the incoming call useEffect)
-      // });
 
-      // REQUIRED FOR DEMO: Prevents duplicate video feeds when React re-renders
       return () => {
         call.off("stream", handleStream);
         call.close();
@@ -157,7 +153,6 @@ const RoomPage = ({ params }: { params: { roomid: string } }) => {
 
     peerobj.on("call", handleCall);
 
-    // REQUIRED FOR DEMO: Prevents answering the same call multiple times and crashing the UI
     return () => {
       peerobj.off("call", handleCall);
     };

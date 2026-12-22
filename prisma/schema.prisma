@@ -39,6 +39,8 @@ model Doctor {
   userId String @db.ObjectId @unique
   user User @relation(fields: [userId],references: [id] , onDelete: Cascade)
   Appointments Appointment[]
+
+  @@index([specializations, gender, experience(sort: Desc), fees])
 }
 
 model Appointment{
@@ -55,6 +57,7 @@ model Appointment{
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   prescriptionUrl String? @db.String
+  @@unique([doctorId, AppointmentDateTime])
 }
 
 model Room{
