@@ -7,41 +7,6 @@ import { roleSchema, userSchema } from "@/lib/validations";
 import { cookies } from "next/headers";
 import { safeAction } from "@/lib/action-utils";
 
-// export const updatePatientProfile = async (values: Partial<Patient>) => {
-//   try {
-//     const self = await getSelf();
-
-//     if (!self) {
-//       throw new Error("Unauthorized");
-//     }
-//     const oldPatient = await db.patient.findUnique({
-//       where: {
-//         id: self.patient?.id,
-//       },
-//     });
-
-//     if (!oldPatient) {
-//       throw new Error("Unauthorized");
-//     }
-
-//     const newPatient = await db.user.update({
-//       where: {
-//         id: oldPatient.id,
-//       },
-//       data: {
-//         // email: values.email,
-//         // first_name: values.first_name,
-//         // last_name: values.last_name,
-//       },
-//     });
-
-//     revalidatePath("/u/dashboard/edit_profile");
-//     return { success: true };
-//   } catch (err: any) {
-//     throw new Error("Internal Server error ");
-//   }
-// };
-
 // export const getUserProfile = async () => {
 //   const self = await getSelf();
 
